@@ -1,0 +1,269 @@
+/* --- VARIÁVEIS DE CORES OFICIAIS --- */
+:root {
+    --verde-palmeiras: #006437;
+    --verde-escuro: #002212;
+    --verde-neon: #00ff66;
+    --verde-gramado: #007a3e;
+    --branco: #ffffff;
+    --dourado: #c5a059;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+body { background-color: var(--verde-escuro); color: var(--branco); overflow-x: hidden; }
+
+/* --- SPLASH SCREEN --- */
+#splash-screen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: radial-gradient(circle, #004d2a 0%, #002b17 70%, #00140b 100%);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999; animation: fadeOut 0.8s ease-in-out 3s forwards;
+}
+
+.splash-content { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+
+.splash-logo {
+    width: 85px; height: 85px;
+    filter: drop-shadow(0px 0px 15px rgba(0, 255, 102, 0.4));
+    animation: zoomPulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes zoomPulse {
+    0% { transform: scale(0.92); }
+    100% { transform: scale(1.06); }
+}
+
+@keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+/* --- HEADER / NAV BAR --- */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%; background: rgba(0, 26, 14, 0.95);
+    backdrop-filter: blur(10px); position: fixed; top: 0; width: 100%; z-index: 100;
+    border-bottom: 1px solid rgba(0, 255, 102, 0.15);
+}
+
+.logo-container { display: flex; align-items: center; gap: 10px; }
+.logo-text { font-size: 1.3rem; font-weight: 900; letter-spacing: 1px; }
+
+nav ul { display: flex; list-style: none; gap: 20px; }
+nav a { color: var(--branco); text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 0.78rem; transition: color 0.3s; cursor: pointer; }
+nav a:hover { color: var(--verde-neon); }
+
+/* --- SEÇÕES NAVEGÁVEIS --- */
+section { min-height: 100vh; display: none; padding: 100px 5% 50px 5%; align-items: center; justify-content: center; }
+.active-section { display: flex !important; }
+
+/* --- SEÇÃO HOME (HERO) --- */
+.hero {
+    background: linear-gradient(105deg, rgba(0,28,15,0.94) 0%, rgba(0,64,35,0.82) 50%, rgba(0,20,10,0.90) 100%),
+                url('rib1398-2.webp') center/cover no-repeat;
+}
+
+.hero-content {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; max-width: 1200px; gap: 40px; flex-wrap: wrap;
+}
+
+.hero-text { flex: 1; min-width: 280px; max-width: 600px; }
+.sub-header-tag { color: var(--verde-neon); font-weight: 800; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 10px; }
+.hero-text h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; line-height: 1.05; margin-bottom: 15px; text-transform: uppercase; }
+.hero-text h1 span { color: var(--verde-neon); display: block; }
+.hero-subtitle { font-size: 1.1rem; font-weight: 800; color: var(--dourado); margin-bottom: 15px; letter-spacing: 1px; }
+.hero-desc { font-size: 0.95rem; line-height: 1.6; color: #d0e6da; margin-bottom: 30px; }
+
+.btn-main {
+    background: var(--branco); color: var(--verde-palmeiras); padding: 16px 32px;
+    border-radius: 50px; text-decoration: none; font-weight: 900; display: inline-block;
+    font-size: 0.85rem; letter-spacing: 1px; box-shadow: 0 10px 25px rgba(0, 255, 102, 0.2);
+    transition: all 0.3s ease; border: 2px solid var(--verde-neon); cursor: pointer;
+    text-align: center;
+}
+.btn-main:hover { background: var(--verde-neon); color: var(--verde-escuro); transform: translateY(-3px); }
+
+/* CARROSSEL HERO */
+.carousel-container {
+    width: 100%; max-width: 380px; height: 480px; border-radius: 20px; overflow: hidden;
+    position: relative; border: 3px solid var(--verde-neon);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6); margin: 0 auto;
+}
+.carousel-slide { display: flex; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); width: 100%; height: 100%; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; flex-shrink: 0; }
+.carousel-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 20px;
+    background: linear-gradient(transparent, rgba(0,26,14,0.95)); text-align: center;
+}
+.carousel-badge { font-size: 0.65rem; font-weight: 900; color: var(--verde-neon); letter-spacing: 2px; margin-bottom: 5px; }
+.carousel-caption { font-size: 1rem; font-weight: 800; color: var(--branco); }
+
+/* --- SEÇÃO CONTRATO --- */
+.section-contrato {
+    flex-direction: column; 
+    background: linear-gradient(rgba(0, 25, 12, 0.86), rgba(0, 15, 8, 0.92)), 
+                url('10.jpg') center/cover no-repeat;
+}
+
+.contrato-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.contrato-papel-fixo {
+    width: 100%; max-width: 420px; 
+    min-height: 580px; 
+    background: #ffffff; color: #111;
+    padding: 30px 25px; border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 3px solid #e0e0e0;
+}
+
+.contrato-header {
+    display: flex; align-items: center; justify-content: flex-start; gap: 12px;
+}
+.contrato-header img { width: 45px; height: 45px; }
+.header-texto { text-align: left; }
+.header-texto h2 { font-size: 1rem; color: #000; font-weight: 900; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; }
+.header-texto span { font-size: 0.68rem; font-style: italic; color: #555; font-weight: 700; }
+
+.faixa-oficial {
+    height: 4px; width: 100%; margin: 10px 0 15px 0;
+    background: linear-gradient(90deg, #006437 33%, #c5a059 33%, #c5a059 66%, #006437 66%);
+}
+
+.texto-formal {
+    text-align: justify; font-size: 0.8rem; line-height: 1.6; color: #222; margin-bottom: 10px;
+}
+.texto-formal p { margin-bottom: 10px; }
+
+.linha-assinatura {
+    position: relative; margin-top: 10px; height: 85px; text-align: center;
+}
+.atenciosamente { font-size: 0.75rem; color: #333; text-align: left; margin-bottom: 2px; }
+.nome-clube { font-size: 0.8rem; font-weight: 900; color: #000; margin-bottom: 25px; }
+.linha { width: 85%; height: 1px; background: #222; position: absolute; bottom: 22px; left: 7.5%; }
+.cargo-assinatura { font-size: 0.7rem; color: #555; position: absolute; bottom: 2px; width: 100%; font-weight: 700; }
+
+.assinatura-marcos {
+    font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: #001a0e;
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    opacity: 0; transition: opacity 0.5s ease; z-index: 2;
+}
+
+.caneta {
+    position: absolute; bottom: 15px; left: 10%;
+    font-size: 1.8rem; opacity: 0; pointer-events: none; z-index: 4;
+}
+
+.caneta.animando { animation: assinarAnim 1.5s ease forwards; }
+
+@keyframes assinarAnim {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(40px, -15px) rotate(-10deg); }
+    50% { transform: translate(80px, 0px) rotate(10deg); }
+    75% { transform: translate(120px, -10px) rotate(-5deg); }
+    100% { opacity: 0; transform: translate(160px, 0) rotate(0deg); }
+}
+
+.assinatura-marcos.revelada { opacity: 1; }
+
+.botoes-contrato {
+    display: flex; justify-content: center; gap: 12px; margin-top: 10px; position: relative; z-index: 10;
+}
+.btn-sim, .btn-nao {
+    padding: 10px 18px; border: none; font-weight: 800; border-radius: 4px; cursor: pointer; text-transform: uppercase; font-size: 0.8rem; transition: transform 0.2s;
+}
+.btn-sim:hover, .btn-nao:hover { transform: scale(1.06); }
+.btn-sim { background: var(--verde-palmeiras); color: #fff; box-shadow: 0 4px 10px rgba(0, 100, 55, 0.3); }
+.btn-nao { background: #d32f2f; color: #fff; box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3); }
+
+/* FOTO DO PAI AO LADO */
+.foto-pai-container { width: 100%; max-width: 400px; margin: 0 auto; }
+
+.foto-moldura {
+    background: #ffffff;
+    padding: 15px 15px 25px 15px;
+    border-radius: 8px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+    transform: rotate(2deg);
+    border: 3px solid var(--verde-neon);
+}
+
+.foto-moldura img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.selo-aprovado {
+    text-align: center; font-weight: 900; color: var(--verde-palmeiras);
+    margin-top: 15px; font-size: 1.1rem; letter-spacing: 1px;
+}
+
+.legenda-foto {
+    text-align: center; font-size: 0.9rem; color: #555;
+    margin-top: 5px; font-weight: 800;
+}
+
+/* MODAL ERRO ATACADÃO */
+.erro-content {
+    background: linear-gradient(135deg, #4a0000 0%, #200000 100%);
+    border: 3px solid #ff3333;
+    box-shadow: 0 20px 50px rgba(255, 0, 0, 0.3);
+}
+.erro-content h3 { color: #ff3333; margin-bottom: 15px; }
+
+/* --- SEÇÃO HOMENAGENS --- */
+.section-homenagens {
+    flex-direction: column; 
+    background: linear-gradient(rgba(0, 34, 18, 0.88), rgba(0, 58, 32, 0.92)), 
+                url('rib1398-2.webp') center/cover no-repeat; 
+}
+
+/* MODAIS DA GALERIA */
+.hide { display: none !important; }
+.modal {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 15, 8, 0.9); display: flex; justify-content: center;
+    align-items: center; z-index: 1000; padding: 20px;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #003a20 0%, #002212 100%);
+    padding: 30px; border-radius: 20px; max-width: 440px; width: 100%;
+    text-align: center; position: relative; border: 2px solid var(--verde-neon);
+    box-shadow: 0 20px 50px rgba(0, 255, 102, 0.2);
+}
+
+.close-modal { position: absolute; top: 12px; right: 20px; font-size: 2.2rem; cursor: pointer; color: #fff; }
+.modal-tag { color: var(--verde-neon); font-weight: 800; font-size: 0.7rem; letter-spacing: 2px; }
+.modal-content h3 { font-size: 1.8rem; font-weight: 900; margin: 5px 0 10px 0; color: #fff; text-transform: uppercase; }
+.modal-content p { font-size: 0.9rem; color: #d0e6da; line-height: 1.4; margin-bottom: 20px; }
+
+/* --- AJUSTES ESPECÍFICOS DE MEDIA QUERIES PARA MOBILE --- */
+@media (max-width: 768px) {
+    header { padding: 12px 4%; }
+    .logo-text { font-size: 1.1rem; }
+    
+    /* Menu mobile ajustado para telas pequenas */
+    nav ul { gap: 12px; }
+    nav a { font-size: 0.7rem; }
+
+    section { padding-top: 90px; }
+    
+    .hero-content { flex-direction: column; text-align: center; gap: 30px; }
+    .hero-text { max-width: 100%; }
+    .hero-text h1 { font-size: 2.2rem; }
+    .cta-group { display: flex; justify-content: center; }
+
+    .contrato-wrapper { flex-direction: column; gap: 30px; }
+    .contrato-papel-fixo { width: 100%; min-height: auto; padding: 20px 15px; }
+    .foto-pai-container { width: 100%; }
+    .foto-moldura img { height: 320px; }
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dia dos Pais - Palmeiras</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:ital,wght@0,400;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="hino-palmeiras" preload="auto">
+        <source src="soltaohinocascão.mp3" type="audio/mpeg">
+        Seu navegador não suporta elemento de áudio.
+    </audio>
+
+    <div id="splash-screen">
+        <div class="splash-content">
+            <img class="splash-logo" src="https://upload.wikimedia.org/wikipedia/commons/1/10/Palmeiras_logo.svg" alt="Escudo do Palmeiras">
+            <div class="splash-loader"></div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <img src="palestra.webp" alt="Escudo do Palmeiras" style="width: 45px; height: 45px;">
+            <div class="logo-text">LAMBÃO</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home" onclick="showSection('home')">Início</a></li>
+                <li><a href="#homenagens" onclick="showSection('homenagens')">Homenagens</a></li>
+                <li><a href="#contrato" onclick="showSection('contrato')">Contrato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero active-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="sub-header-tag">FELIZ DIA DOS PAIS</div>
+                <h1>CABEÇA  <span>FRIA,</span> CORAÇÃO <span>QUENTE.</span></h1>
+                <p class="hero-subtitle"> MAIOR PAI DO MUNDO.</p>
+                <p class="hero-desc">
+                Frase de lamba "esse ai não joga no meu Time"                </p>
+                <div class="cta-group">
+                    <a class="btn-main" onclick="showSection('contrato')">VER CONTRATO PROFISSIONAL</a>
+                </div>
+            </div>
+
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carouselSlide">
+                    <img src="7.jpg" alt="😎">
+                    <img src="2k6.png" alt="torcendo pro Verdão">
+                    <img src="00.jpg" alt="Geração Palmeirense">
+                </div>
+                <div class="carousel-overlay">
+                    <div class="carousel-badge">MEMÓRIA</div>
+                    <div class="carousel-caption">Amor que passa de geração em geração!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contrato" class="section-contrato">
+        <div class="contrato-wrapper">
+            
+            <div class="contrato-papel-fixo" id="contrato-papel">
+                <div class="contrato-header">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Palmeiras_logo.svg" alt="Escudo Palmeiras">
+                    <div class="header-texto">
+                        <h2>Sociedade Esportiva Palmeiras</h2>
+                        <span>O Maior Campeão do Brasil</span>
+                    </div>
+                </div>
+                
+                <div class="faixa-oficial"></div>
+
+                <div class="texto-formal">
+                    <p>Alertamos, assim, que qualquer simulação que seja eventualmente tentada, bem como qualquer tentativa em desrespeitar a titularidade de <strong>MAIOR PAI DO MUNDO</strong> não será tolerada de forma alguma, assumindo o <strong>ATLETA DA FAMÍLIA</strong> por todas as glórias de tais atos.</p>
+                    <p>Por fim, aguardamos vossa resposta na forma estabelecida e renovamos nossos votos de alta estima, consideração e amor incondicional.</p>
+                </div>
+                
+                <div class="linha-assinatura">
+                    <div class="atenciosamente">Atenciosamente,</div>
+                    <div class="nome-clube">SOCIEDADE ESPORTIVA PALMEIRAS</div>
+                    <span id="assinatura-final" class="assinatura-marcos">Marcos</span>
+                    <div class="linha"></div>
+                    <span id="caneta-animada" class="caneta">🖋️</span> 
+                    <div class="cargo-assinatura">Ídolo Eterno da Família</div>
+                </div>
+                
+                <div class="botoes-contrato" id="botoes-contrato">
+                    <button onclick="assinarContrato()" class="btn-sim">Aceitar Contrato</button>
+                    <button onclick="recusarContrato()" class="btn-nao">Recusar</button>
+                </div>
+            </div>
+
+            <div class="foto-pai-container" id="foto-pai">
+                <div class="foto-moldura">
+                    <img src="rnovado.png" id="img-pai-contrato" alt="Pai com a camisa do Palmeiras">
+                    <div class="selo-aprovado">CONTRATO RENOVADO! 🏆🟢⚪</div>
+                    <p class="legenda-foto">O Maior Campeão do Nosso Coração</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="erro-atacadao" class="modal hide">
+            <div class="modal-content erro-content">
+                <h3>ERRO, JOGADOR!</h3>
+                <p>Contrato recusado! Já pode ir arrumando as coisas pra ir trabalhar no Atacadão!</p>
+                <button class="btn-main" onclick="fecharErro()">Voltar Atrás (Tentar Novamente)</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="homenagens" class="section-homenagens">
+        <div class="titulo-secao" style="display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 800px; margin: 0 auto; padding: 40px 20px; background: rgba(0, 26, 14, 0.95); border: 2px solid var(--verde-neon); border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.8);">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Palmeiras_logo.svg" alt="Escudo do Palmeiras" style="width: 75px; height: 75px; margin-bottom: 15px; filter: drop-shadow(0px 0px 10px rgba(0, 255, 102, 0.4));">
+            <h2 style="color: var(--verde-neon); font-size: 2rem; font-weight: 900; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px;">NOTA DE ESCLARECIMENTO</h2>
+            <div style="text-align: justify; color: #d0e6da; font-size: 0.95rem; line-height: 1.7; display: flex; flex-direction: column; gap: 15px;">
+                <p> Feliz Dia dos Pais! ❤️
+
+Hoje quero agradecer por tudo que você faz e já fez por nossa família. Principalmente por toda a correria que você sempre teve comigo e com o Miguel para nos levar a jogar futebol. Por cada treino, cada jogo, cada viagem, cada vez que acordou cedo ou chegou cansado e, mesmo assim, estava lá por nós.
+
+Você nunca mediu esforços para realizar nossos sonhos e sempre esteve ao nosso lado, apoiando, incentivando e acreditando na gente, até quando nós mesmos duvidávamos.
+
+No futebol, você é nossa maior referência. Tudo o que você faz, toda sua dedicação e toda a paixão que coloca nisso nos ensinam muito. Mais do que nos levar para jogar, você nos ensinou a correr atrás dos nossos sonhos, a não desistir e a dar o nosso melhor sempre.
+
+Talvez a gente nem consiga agradecer o suficiente por tudo que você já fez por mim e pelo Miguel, mas quero que saiba que somos muito gratos e temos muito orgulho de você.
+
+Obrigado por cada esforço, cada conselho, cada bronca, cada incentivo e, principalmente, por nunca deixar de acreditar em nós.
+
+Você é nosso exemplo, nosso apoio e nossa referência dentro e fora do futebol.
+
+Feliz Dia dos Pais! Te amamos muito! ❤️⚽
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // ADIÇÃO DA FUNÇÃO PARA TOCAR O HINO AO ASSINAR O CONTRATO
+        const funcaoOriginalAssinar = window.assinarContrato;
+        window.assinarContrato = function() {
+            // Executa a função padrão de assinatura (animação da caneta e botões)
+            if (typeof funcaoOriginalAssinar === 'function') {
+                funcaoOriginalAssinar();
+            } else {
+                // Caso o script.js não carregue a função original globalmente, executa a lógica manualmente:
+                const botoes = document.getElementById('botoes-contrato');
+                if (botoes) botoes.style.visibility = 'hidden';
+                const caneta = document.getElementById('caneta-animada');
+                if (caneta) caneta.classList.add('animando');
+                const assinatura = document.getElementById('assinatura-final');
+                if (assinatura) assinatura.classList.add('revelada');
+            }
+
+            // Toca o hino do Palmeiras
+            const audioHino = document.getElementById('hino-palmeiras');
+            if (audioHino) {
+                audioHino.currentTime = 0; // Reinicia do começo caso toque de novo
+                audioHino.play().catch(error => {
+                    console.log("O navegador impediu a reprodução automática de áudio sem interação prévia, mas o clique já permitiu.");
+                });
+            }
+        };
+
+        // Função para parar o áudio caso o contrato seja resetado
+        const funcaoOriginalResetar = window.resetarContrato;
+        window.resetarContrato = function() {
+            if (typeof funcaoOriginalResetar === 'function') {
+                funcaoOriginalResetar();
+            }
+            const audioHino = document.getElementById('hino-palmeiras');
+            if (audioHino) {
+                audioHino.pause();
+                audioHino.currentTime = 0;
+            }
+        };
+    </script>
+</body>
+</html>
